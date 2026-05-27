@@ -91,7 +91,9 @@ fn main() {
     }
 
     // Unique words which have 5 distinct letters, no anagrams.
-    let good_words = good_words.into_iter().collect::<Vec<&str>>();
+    let mut good_words = good_words.into_iter().collect::<Vec<&str>>();
+    good_words.sort();
+    good_words.reverse();
 
     eprintln!("words(after deleting anagrams): {}", good_words.len());
 
@@ -157,13 +159,14 @@ fn main() {
     }
     let elapsed = begin.elapsed();
 
+    for combo in &good_combinations_idx {
+        assert!(is_good_set(&good_words_flw, combo));
+        // println!("{:?}", get_combination(&good_words, *combo));
+    }
+
     eprintln!("combinations: {}, elapsed: {}", good_combinations_idx.len(),
         elapsed.as_millis());
 
-    for combo in good_combinations_idx {
-        assert!(is_good_set(&good_words_flw, &combo));
-        println!("{:?}", get_combination(&good_words, combo));
-    }
 }
 
 fn get_combination<'a>(words: &[&'a str], combination: [usize; 5]) -> [&'a str; 5] {
